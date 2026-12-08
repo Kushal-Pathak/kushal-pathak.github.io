@@ -37,6 +37,18 @@ export const experience = [
     description:
       "Developing a foundation in machine learning and applied artificial intelligence through practical study and experimentation.",
   },
+  {
+    organization: "CITE",
+    role: "Lecturer",
+  },
+  {
+    organization: "Sagar International Computech Pvt. Ltd.",
+    role: "Full-stack Web Developer Intern",
+  },
+  {
+    organization: "MarginTop Pvt. Ltd.",
+    role: "Full-stack Web Developer Intern",
+  },
 ];
 
 export const projects = [

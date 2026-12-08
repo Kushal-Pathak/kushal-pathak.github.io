@@ -70,7 +70,7 @@ function App() {
               <article className="entry" key={organization}>
                 <h3>{organization}</h3>
                 <div className="meta">{role}</div>
-                <p>{description}</p>
+                {description && <p>{description}</p>}
               </article>
             ))}
           </div>
