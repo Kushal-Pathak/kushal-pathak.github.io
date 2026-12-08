@@ -26,6 +26,12 @@ export const technologies = [
 
 export const experience = [
   {
+    organization: "CITE College",
+    role: "Lecturer",
+    description:
+      "Teaching information technology to BCA and BIT students at CITE College, Purbanchal University, and bringing a passion for technology into the classroom.",
+  },
+  {
     organization: "WiseAdmit",
     role: "Software Engineer",
     description:
@@ -38,16 +44,16 @@ export const experience = [
       "Developing a foundation in machine learning and applied artificial intelligence through practical study and experimentation.",
   },
   {
-    organization: "CITE",
-    role: "Lecturer",
-  },
-  {
     organization: "Sagar International Computech Pvt. Ltd.",
     role: "Full-stack Web Developer Intern",
+    description:
+      "Built web applications with a .NET backend, a React frontend and Microsoft SQL Server databases.",
   },
   {
     organization: "MarginTop Pvt. Ltd.",
     role: "Full-stack Web Developer Intern",
+    description:
+      "Developed full-stack web applications using the MERN stack: MongoDB, Express, React and Node.js.",
   },
 ];
 

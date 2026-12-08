@@ -154,5 +154,6 @@ button:focus-visible {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

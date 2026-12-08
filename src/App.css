@@ -78,6 +78,11 @@
   transform: rotate(20deg);
 }
 
+/* Mobile-only menu button; shown in the max-width: 700px query below. */
+.menu-toggle {
+  display: none;
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -386,71 +391,254 @@
 
 /* ---------- Responsive ---------- */
 
+/*
+ * Mobile (≤ 700px). Everything below is scoped to small screens so the
+ * desktop/laptop layout above is left untouched.
+ */
 @media (max-width: 700px) {
-  .nav {
-    min-height: 68px;
-    flex-wrap: wrap;
-    gap: 12px 16px;
-    padding-block: 16px;
+  html {
+    /* Keep anchored sections clear of the sticky header. */
+    scroll-padding-top: 84px;
   }
+
+  html:has(.nav.is-open) {
+    overflow: hidden;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Header: one compact sticky row — brand, theme toggle, menu button. */
+
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+  }
+
+  .nav {
+    height: 60px;
+    min-height: 0;
+    gap: 10px;
+  }
+
+  .theme-toggle,
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .theme-toggle:hover svg {
+    transform: none;
+  }
+
+  .menu-toggle {
+    flex: none;
+    display: inline-grid;
+    place-content: center;
+    gap: 5px;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--quiet);
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.25s ease;
+  }
+
+  .menu-toggle:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .nav.is-open .menu-toggle {
+    color: var(--strong);
+    border-color: var(--dim);
+  }
+
+  .nav.is-open .menu-toggle span:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+
+  .nav.is-open .menu-toggle span:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  /* Menu panel: full-screen list of numbered sections under the header. */
 
   .links {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 10px;
+    display: none;
   }
 
-  .theme-toggle {
-    width: 36px;
-    height: 36px;
+  .nav.is-open .links {
+    position: fixed;
+    inset: 61px 0 0;
+    z-index: 19;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px var(--gutter) 40px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 30px;
+    letter-spacing: -0.05em;
+    text-transform: none;
+    counter-reset: nav;
+    animation: menu-in 0.2s ease;
   }
+
+  .nav.is-open .links a {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.1;
+  }
+
+  .nav.is-open .links a::before {
+    counter-increment: nav;
+    content: counter(nav, decimal-leading-zero);
+    color: var(--quiet);
+    font: 11px/1 var(--font-mono);
+    letter-spacing: 0.075em;
+  }
+
+  /* Hero */
 
   .hero {
-    min-height: calc(85svh - 90px);
-    padding-block: 75px 90px;
+    min-height: calc(100svh - 61px);
+    padding-block: 48px 56px;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 16px;
   }
 
   .hero h1 {
-    font-size: clamp(40px, 9vw, 64px);
+    font-size: clamp(36px, 10.6vw, 64px);
+    line-height: 1.02;
     letter-spacing: -0.065em;
   }
 
   .intro {
-    margin-top: 26px;
+    margin-top: 24px;
   }
 
   .tech {
-    gap: 14px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 14px 12px;
     margin-top: 32px;
   }
 
   .hero-actions {
-    gap: 16px 24px;
-    margin-top: 40px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 36px;
   }
+
+  .arrow {
+    padding-block: 2px;
+  }
+
+  /* Sections */
 
   .section {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
+    padding-block: 56px;
   }
 
   .section h2 {
-    margin-top: 0;
+    margin: 0 0 24px;
   }
 
+  .entry {
+    padding: 22px 0;
+  }
+
+  .entry:last-child {
+    padding-bottom: 0;
+  }
+
+  .entry .meta:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Projects: number and arrow share the top row; text gets the full width. */
+
   .project {
-    grid-template-columns: 25px minmax(0, 1fr) 20px;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 24px 0;
+  }
+
+  .project-index {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .project .go {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .project > div {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .project h3 {
+    font-size: 20px;
   }
 
   .stack {
     gap: 20px;
   }
 
+  /* Contact: full-width rows with large tap targets. */
+
+  .contact-links {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 28px;
+  }
+
+  .contact-links .arrow {
+    width: 100%;
+    justify-content: space-between;
+    padding: 17px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-links .arrow:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
   .footer {
+    padding-block: 24px;
     font-size: 11px;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }
 
