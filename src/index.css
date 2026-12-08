@@ -1,31 +1,91 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
-
+/*
+ * Design tokens.
+ * Dark is the default palette; [data-theme="light"] overrides it.
+ * The active theme is set on <html> by the inline script in index.html
+ * (before first paint) and kept in sync by src/hooks/useTheme.js.
+ */
 :root {
-  font-family: "Inter", sans-serif;
-  color: #101828;
-  background: #fdfdff;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --text: #f2f2f2;
+  --strong: #ffffff;
+  --intro: #bbbbbb;
+  --muted: #a5a5a5;
+  --tech: #969696;
+  --quiet: #858585;
+  --dim: #777777;
+  --line: #242424;
+  --line-soft: #1c1c1c;
+  --selection-bg: #dddddd;
+  --selection-text: #111111;
+
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --max: 1120px;
+  --gutter: clamp(24px, 5vw, 64px);
 }
 
-* {
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #fafafa;
+  --surface: #f0f0f0;
+  --text: #111111;
+  --strong: #000000;
+  --intro: #3d3d3d;
+  --muted: #525252;
+  --tech: #5f5f5f;
+  --quiet: #6b6b6b;
+  --dim: #8a8a8a;
+  --line: #e0e0e0;
+  --line-soft: #ebebeb;
+  --selection-bg: #222222;
+  --selection-text: #f2f2f2;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
+  margin: 0;
   min-width: 320px;
-  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-button,
-a {
-  font: inherit;
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {
@@ -33,7 +93,66 @@ a {
   text-decoration: none;
 }
 
-img {
-  display: block;
-  max-width: 100%;
+a:hover {
+  color: var(--strong);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--strong);
+  outline-offset: 5px;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+.wrap {
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 10;
+  padding: 8px;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
