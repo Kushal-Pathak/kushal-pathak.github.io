@@ -29,13 +29,13 @@ export const experience = [
     organization: "CITE College",
     role: "Lecturer",
     description:
-      "Teaching information technology to BCA and BIT students at CITE College, Purbanchal University, and bringing a passion for technology into the classroom.",
+      "Teaching programming and information technology to BCA and BIT students at CITE College, Purbanchal University, and bringing a passion for technology into the classroom.",
   },
   {
     organization: "WiseAdmit",
     role: "Software Engineer",
     description:
-      "Worked on full-stack features for a university discovery platform, including search and filtering, REST APIs, data processing and reusable user interfaces.",
+      "Developed and maintained full-stack applications, designed REST APIs and database schemas, and built reusable, responsive UI components. Improved product functionality and operational workflows, supported production deployments and integrations, and mentored two software engineering interns through code reviews and technical guidance.",
   },
   {
     organization: "Fusemachines",
@@ -45,7 +45,7 @@ export const experience = [
   },
   {
     organization: "Sagar International Computech Pvt. Ltd.",
-    role: "Full-stack Web Developer Intern",
+    role: "Full-stack Web Developer",
     description:
       "Built web applications with a .NET backend, a React frontend and Microsoft SQL Server databases.",
   },
@@ -62,7 +62,7 @@ export const projects = [
     title: "Ask Your Database",
     description:
       "An AI agent that turns natural-language questions into SQL, runs them against PostgreSQL and explains the results.",
-    tags: ["Python", "FastAPI", "PostgreSQL", "Claude"],
+    tags: ["Python", "FastAPI", "PostgreSQL", "LLM engine"],
     href: "https://github.com/Kushal-Pathak/ask-your-database",
   },
   {
