@@ -29,7 +29,7 @@ export const experience = [
   {
     organization: "Margintop Solutions Pvt. Ltd.",
     role: "Software Engineer",
-    period: "Mar 2023 – Present",
+    period: "Dec 2023 – Present",
     description:
       "Focus: Python, Full Stack, System Engineering, AI/ML & Data Science",
     highlights: [
