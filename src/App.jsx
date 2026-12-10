@@ -7,6 +7,7 @@ import {
   contactLinks,
   education,
   experience,
+  leadership,
   links,
   projects,
   technologies,
@@ -15,6 +16,17 @@ import {
 import "./App.css";
 
 const CURRENT_YEAR = new Date().getFullYear();
+
+function Points({ items }) {
+  if (!items?.length) return null;
+  return (
+    <ul className="points">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
 
 function App() {
   return (
@@ -66,13 +78,18 @@ function App() {
           title="Professional work."
         >
           <div className="entries">
-            {experience.map(({ organization, role, description }) => (
-              <article className="entry" key={organization}>
-                <h3>{organization}</h3>
-                <div className="meta">{role}</div>
-                {description && <p>{description}</p>}
-              </article>
-            ))}
+            {experience.map(
+              ({ organization, role, period, description, highlights }) => (
+                <article className="entry" key={organization}>
+                  <h3>{organization}</h3>
+                  <div className="meta">
+                    {period ? `${role} · ${period}` : role}
+                  </div>
+                  {description && <p>{description}</p>}
+                  <Points items={highlights} />
+                </article>
+              ),
+            )}
           </div>
         </Section>
 
@@ -83,27 +100,42 @@ function App() {
           title="Things I've built."
         >
           <div className="projects">
-            {projects.map(({ title, description, tags, href }, i) => (
-              <a
-                className="project"
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                key={href}
-              >
+            {projects.map(({ title, highlights, tags, href, repos }, i) => (
+              // The title link stretches over the whole row, so the row stays
+              // clickable while extra repo links remain separate links.
+              <article className="project" key={href}>
                 <span className="project-index" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+                  <h3>
+                    <a href={href} target="_blank" rel="noreferrer">
+                      {title}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </h3>
+                  <Points items={highlights} />
                   <div className="tags">{tags.join(" / ")}</div>
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  {repos && (
+                    <div className="repos">
+                      {repos.map(({ label, href: repoHref }) => (
+                        <a
+                          key={repoHref}
+                          href={repoHref}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {label} repo <span aria-hidden="true">↗</span>
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <span className="go" aria-hidden="true">
                   ↗
                 </span>
-              </a>
+              </article>
             ))}
           </div>
 
@@ -135,10 +167,13 @@ function App() {
               decoding="async"
             />
             <p>
-              I'm Kushal Pathak, a software engineer interested in
-              understanding how systems work and translating ideas into useful
-              software. My interests span full-stack engineering, backend
-              architecture, data science and applied AI.
+              Software Engineer with 3+ years of experience building full-stack
+              web apps and AI products with Python, FastAPI, React, and
+              PostgreSQL. I build LLM apps such as RAG systems, AI agents, and
+              text-to-SQL tools, and I fine-tune and test models with clear,
+              measured results. Fusemachines AI Fellow and Master's student in
+              Data Science at Tribhuvan University. I also lead the open source
+              community at my university.
             </p>
           </div>
 
@@ -147,6 +182,13 @@ function App() {
               <article className="entry" key={degree}>
                 <h3>{degree}</h3>
                 <div className="meta">{meta}</div>
+              </article>
+            ))}
+            {leadership.map(({ role, meta, highlights }) => (
+              <article className="entry" key={role}>
+                <h3>{role}</h3>
+                <div className="meta">{meta}</div>
+                <Points items={highlights} />
               </article>
             ))}
           </div>

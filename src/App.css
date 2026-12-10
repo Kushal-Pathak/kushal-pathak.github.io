@@ -253,15 +253,56 @@
   font-size: 15px;
 }
 
+.points {
+  display: grid;
+  gap: 6px;
+  max-width: 650px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.points li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.points li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--quiet);
+}
+
 /* Selected work */
 
 .project {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr) auto;
   align-items: start;
   gap: 15px;
   padding: 28px 0;
   border-top: 1px solid var(--line);
+}
+
+/* The title link covers the whole row, as the row itself used to be the link. */
+.project h3 a::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.project h3 a:focus-visible {
+  outline: none;
+}
+
+.project h3 a:focus-visible::after {
+  outline: 2px solid var(--strong);
+  outline-offset: 5px;
 }
 
 .project:last-child {
@@ -286,10 +327,33 @@
   line-height: 1.6;
 }
 
+.project .points {
+  margin-top: 0;
+}
+
 .project .tags {
   margin-top: 12px;
   color: var(--quiet);
   font: 11px/1.5 var(--font-mono);
+}
+
+.project .repos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 8px;
+  font: 11px/1.5 var(--font-mono);
+}
+
+.project .repos a {
+  position: relative;
+  z-index: 2;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.project .repos a:hover {
+  color: var(--strong);
 }
 
 .project .go {
@@ -302,7 +366,7 @@
 }
 
 .project:hover .go,
-.project:focus-visible .go {
+.project:focus-within .go {
   color: var(--strong);
   transform: translate(3px, -3px);
 }
