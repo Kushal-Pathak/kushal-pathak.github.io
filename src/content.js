@@ -16,6 +16,7 @@ export const navItems = [
 ];
 
 export const technologies = [
+  { name: "Python", icon: "python" },
   { name: "React", icon: "react" },
   { name: "Next.js", icon: "nextjs" },
   { name: "TypeScript", icon: "typescript" },
